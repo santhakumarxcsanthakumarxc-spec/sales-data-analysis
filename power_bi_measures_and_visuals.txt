@@ -1,0 +1,32 @@
+POWER BI DAX MEASURES
+Create these measures after loading sales_data_cleaned.csv.
+
+Total Sales = SUM(sales_data_cleaned[Sales])
+
+Total Profit = SUM(sales_data_cleaned[Profit])
+
+Total Orders = DISTINCTCOUNT(sales_data_cleaned[Order_ID])
+
+Total Customers = DISTINCTCOUNT(sales_data_cleaned[Customer_ID])
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Total Quantity = SUM(sales_data_cleaned[Quantity])
+
+Suggested visuals:
+1. Card: Total Sales
+2. Card: Total Profit
+3. Card: Total Orders
+4. Card: Average Order Value
+5. Line chart: Order_Date (Month) against Total Sales
+6. Clustered bar chart: Category against Total Sales
+7. Bar chart: Region against Total Profit
+8. Table: Product, Total Sales, Total Profit
+9. Slicers: Region, Category, Order_Date
+
+Formatting:
+- Format Total Sales, Total Profit and Average Order Value as currency.
+- Format Profit Margin % as percentage.
+- Sort monthly trend by date, not alphabetically by month name.
